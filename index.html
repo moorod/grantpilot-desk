@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrantPilot Desk — Open Agentic Web Bounty &amp; Hackathon Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assistant.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <span class="eyebrow">Open Agentic Web · MVP Profile 0.3 · Zero-Key + BYOK</span>
+        <h1>GrantPilot Desk</h1>
+        <p class="lead">
+          Score live developer hackathons and open-source bounties deterministically in your browser, build a realistic sprint shortlist, and seal a tamper-evident commitment plan—or ask the embedded multi-agent assistant to plan and audit peer sites via <strong>Agent Customs</strong>.
+        </p>
+      </div>
+      <div class="header-meta">
+        <div class="stat-pill"><span>Catalog</span><strong id="stat-catalog">0</strong></div>
+        <div class="stat-pill"><span>Shortlist</span><strong id="stat-shortlist">0</strong></div>
+        <div class="stat-pill"><span>Version</span><strong id="stat-version">v1</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main-grid">
+    <section class="panel" aria-labelledby="filter-heading">
+      <div class="panel-head">
+        <h2 id="filter-heading">1. Live Opportunity Board (Zero-Key Deterministic Scoring)</h2>
+        <span class="chip">Pure Client-Side Math</span>
+      </div>
+
+      <form id="filter-form" class="filter-bar">
+        <label>
+          Category
+          <select id="filter-category">
+            <option value="all">All categories</option>
+            <option value="ai-agent">AI &amp; Agents</option>
+            <option value="open-source">Open Source Bounties</option>
+            <option value="web3-research">Web3 &amp; Research</option>
+            <option value="algorithms">Algorithms &amp; Data</option>
+          </select>
+        </label>
+        <label>
+          Min Prize (USD)
+          <input id="filter-min-prize" type="number" min="0" step="100" value="0" />
+        </label>
+        <label>
+          Max Effort (Hours)
+          <input id="filter-max-hours" type="number" min="1" max="500" value="120" />
+        </label>
+        <label class="grow">
+          Search
+          <input id="filter-query" type="search" placeholder="e.g. Devpost, Agent, USDC, Algora..." />
+        </label>
+        <button type="submit" class="btn primary">Filter &amp; Score</button>
+      </form>
+
+      <div id="opportunity-list" class="opp-list" aria-live="polite"></div>
+    </section>
+
+    <aside class="sidebar">
+      <section class="panel" aria-labelledby="shortlist-heading">
+        <div class="panel-head">
+          <h2 id="shortlist-heading">2. Sprint Shortlist</h2>
+          <span class="chip" id="shortlist-hours-badge">0 hrs</span>
+        </div>
+        <div id="shortlist-items" class="shortlist-items">
+          <p class="muted">No opportunities shortlisted yet. Add one from the board or ask the assistant.</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="commit-heading">
+        <div class="panel-head">
+          <h2 id="commit-heading">3. Seal Commitment Plan</h2>
+          <span class="chip warn">Irreversible</span>
+        </div>
+        <p class="muted small">
+          Locking a plan computes a WebCrypto SHA-256 receipt in your browser and stores it locally. Once sealed, the plan record cannot be edited.
+        </p>
+        <form id="commit-form" class="commit-form">
+          <label>
+            Builder / Team Name
+            <input id="builder-name" type="text" placeholder="e.g. Alex Chen" required />
+          </label>
+          <label>
+            Weekly Available Hours
+            <input id="weekly-hours" type="number" min="2" max="80" value="15" required />
+          </label>
+          <button type="submit" class="btn accent">Seal Commitment Plan</button>
+        </form>
+        <div id="commit-feedback" class="feedback" role="status" aria-live="polite"></div>
+        <div id="receipts-list" class="receipts-list"></div>
+      </section>
+
+      <section class="panel facts-panel" aria-labelledby="facts-heading">
+        <h2 id="facts-heading">Site Facts &amp; Interoperability</h2>
+        <ul class="facts-list" id="site-facts">
+          <li><strong>Privacy boundary:</strong> Shortlist, hours, and sealed receipts stay in browser-local storage. When you use the optional AI assistant, your chat messages and page data read by tools are sent to the LLM provider you configure.</li>
+          <li><strong>Shared peer reads:</strong> Other Open Agentic Websites can call <code>get_desk_state</code> and <code>filter_opportunities</code> via our public Action Bridge (<code>callerOrigins: ["*"]</code>).</li>
+          <li><strong>Connected safety peer:</strong> <a href="https://montbaga.github.io/agent-customs/" target="_blank" rel="noopener">Agent Customs</a> (called only after your explicit consent card).</li>
+          <li><strong>Limitations:</strong> GrantPilot Desk does not submit forms on Devpost/Superteam on your behalf, cannot guarantee prize selection, and does not process payouts or KYC.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <section id="assistant" class="wrap assistant-section" aria-labelledby="assistant-heading">
+    <div class="panel">
+      <div class="assistant-intro">
+        <h2 id="assistant-heading">4. Embedded Multi-Agent Assistant (BYOK / Mozilla Otari)</h2>
+        <p>
+          Ask the assistant to filter opportunities by prize and effort, manage your sprint shortlist, seal a commitment plan (via our isolated <code>commitment_auditor</code> agent with a confirmation dialog), or inspect an external agentic website's safety using <strong>Agent Customs</strong>.
+        </p>
+        <p id="assistant-status" class="assistant-status" role="status" aria-live="polite">
+          Loading assistant…
+        </p>
+      </div>
+      <div id="agent-app"></div>
+    </div>
+  </section>
+
+  <footer class="wrap site-footer">
+    <span>GrantPilot Desk · Open Source (MIT) · Worldwide Agentic Web MVP Profile 0.3</span>
+    <span><a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./grantpilot_desk.network.json">grantpilot_desk.network.json</a></span>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</body>
+</html>

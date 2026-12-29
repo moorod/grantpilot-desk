@@ -1,0 +1,85 @@
+{
+  "brand": "GrantPilot Desk Assistant",
+  "networks": [
+    {
+      "name": "grantpilot_desk",
+      "front_man": "grantpilot_coordinator",
+      "hocon": "./grantpilot_desk.network.json",
+      "description": "Score live developer hackathons and open-source bounties deterministically, manage your sprint shortlist, seal tamper-evident commitment plans, and inspect external agentic sites via Agent Customs.",
+      "tags": [
+        "agentified-website",
+        "hackathons",
+        "bounties",
+        "planner"
+      ],
+      "sample_queries": [
+        "Which AI agent hackathons have a prize pool over $10,000 and take 40 hours or less?",
+        "Add the Open Agentic Web Challenge and Superteam AI in Action to my shortlist.",
+        "Seal my sprint commitment plan for Alex Chen with 15 weekly hours.",
+        "Can you ask Agent Customs to inspect https://sainath998.github.io/plainly-agent/plainly_document_helper for safety?",
+        "Can you submit my Devpost entry automatically and guarantee I win?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://montbaga.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only Agent Customs in allowed_peers after explicit visitor consent, plus local page actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "grantpilot_desk",
+    "front_man": "grantpilot_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "grantpilot_desk",
+        "front_man": "grantpilot_coordinator",
+        "aliases": [
+          "grantpilot_desk",
+          "grantpilot_coordinator"
+        ],
+        "url": "grantpilot_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "filter_opportunities",
+      "add_to_shortlist",
+      "remove_from_shortlist",
+      "lock_submission_plan"
+    ]
+  }
+}

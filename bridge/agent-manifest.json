@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "grantpilot_desk"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
